@@ -8,6 +8,8 @@ from libqtile.config import Click, Drag, Group, Key, Match, Output, Screen
 from libqtile.lazy import lazy
 from libqtile.utils import guess_terminal
 
+import cv2
+
 from keybinds import make_keylist
 
 mod = "mod4"
@@ -44,7 +46,8 @@ widget_defaults = dict(
 extension_defaults = widget_defaults.copy()
 
 #logo = os.path.join(os.path.dirname(libqtile.resources.__file__), "logo.png")
-logo = "/home/juheon727/.config/qtile/wallpapers/arch_wallpaper.png"
+logo = "/home/juheon727/.config/qtile/wallpapers/arch_wallpaper3.png"
+#logo = cv2.imread(logo)
 screens = [
     Screen(
         top=bar.Bar(
@@ -77,6 +80,7 @@ screens = [
                 # NB Systray is incompatible with Wayland, consider using StatusNotifier instead
                 # widget.StatusNotifier(),
                 widget.Systray(),
+                widget.PulseVolume(fmt="{}", fontsize=20, font="Hack", emoji=False),
                 widget.Sep(linewidth=2, padding=10),
                 widget.CPU(fontsize=20, font="Hack"),
                 widget.Sep(linewidth=2, padding=10),
@@ -86,15 +90,18 @@ screens = [
                 widget.Sep(linewidth=2, padding=10),
                 widget.Clock(format="%Y-%m-%d %a %I:%M:%S %p", fontsize=20, font="Hack"),
                 widget.Sep(linewidth=2, padding=10),
-                widget.QuickExit(fontsize=20, font="JetBrainsMono Nerd Font", default_text="\uf011"),  
+                widget.QuickExit(fontsize=20, font="JetBrainsMono Nerd Font", default_text="\uf011"),
+                #widget.Sep(linewidth=2, padding=10),  
             ],
             48,
-            # border_width=[2, 0, 2, 0],  # Draw top and bottom borders
+            #border_width=[2, 0, 2, 0],  # Draw top and bottom borders
             #border_color=["#ff00ff", "#000000", "#ff00ff", "#000000"]  # Borders are magenta
+            margin=[7, 12, 0, 12],
+            background="#0000008f",
         ),
         background="#000000",
         wallpaper=logo,
-        wallpaper_mode="center",
+        wallpaper_mode="fill",
         # You can uncomment this variable if you see that on X11 floating resize/moving is laggy
         # By default we handle these events delayed to already improve performance, however your system might still be struggling
         # This variable is set to None (no cap) by default, but you can set it to 60 to indicate that you limit it to 60 events per second
