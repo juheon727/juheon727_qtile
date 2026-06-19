@@ -47,29 +47,50 @@ extension_defaults = widget_defaults.copy()
 logo = "/home/juheon727/.config/qtile/wallpapers/arch_wallpaper.png"
 screens = [
     Screen(
-        bottom=bar.Bar(
+        top=bar.Bar(
             [
-                widget.CurrentLayout(),
-                widget.GroupBox(fontsize=24),
-                widget.Prompt(fontsize=24),
-                widget.WindowName(fontsize=24),
+                widget.CurrentLayout(fontsize=20, font="Hack"),
+                widget.Sep(linewidth=2, padding=10),
+                widget.GroupBox(fontsize=20, font="Hack"),
+                widget.Sep(linewidth=2, padding=10),
+                widget.Prompt(fontsize=20, font="Hack"),
+                widget.Sep(linewidth=2, padding=10),
+                widget.WindowName(fontsize=20, font="Hack"),
                 widget.Chord(
                     chords_colors={
                         "launch": ("#ff0000", "#ffffff"),
                     },
                     name_transform=lambda name: name.upper(),
                 ),
-                widget.TextBox("default config", name="default", fontsize=24),
-                widget.TextBox("Press &lt;M-r&gt; to spawn", foreground="#d75f5f", fontsize=24),
+                # widget.TextBox("default config", name="default", fontsize=20, font="Hack"),
+                # This will be the hack that we will use to make arrowed widgets.
+                # widget.TextBox(
+                #     text="\ue0b2",
+                #     font="JetBrainsMono Nerd Font",
+                #     padding=0,
+                #     fontsize=20,
+                #     foreground="#2e3440",
+                #     background="#3b4252",
+                # ),
+                # widget.Sep(linewidth=2, padding=10),
+                # widget.TextBox("Press &lt;M-r&gt; to spawn", foreground="#d75f5f", fontsize=20, font="Hack"),
                 # NB Systray is incompatible with Wayland, consider using StatusNotifier instead
                 # widget.StatusNotifier(),
                 widget.Systray(),
-                widget.Clock(format="%Y-%m-%d %a %I:%M %p", fontsize=24),
-                widget.QuickExit(),
+                widget.Sep(linewidth=2, padding=10),
+                widget.CPU(fontsize=20, font="Hack"),
+                widget.Sep(linewidth=2, padding=10),
+                widget.Battery(fontsize=20, font="Hack"),
+                widget.Sep(linewidth=2, padding=10),
+                widget.Net(interface="wlo1", fontsize=20, font="Hack"),
+                widget.Sep(linewidth=2, padding=10),
+                widget.Clock(format="%Y-%m-%d %a %I:%M:%S %p", fontsize=20, font="Hack"),
+                widget.Sep(linewidth=2, padding=10),
+                widget.QuickExit(fontsize=20, font="JetBrainsMono Nerd Font", default_text="\uf011"),  
             ],
             48,
             # border_width=[2, 0, 2, 0],  # Draw top and bottom borders
-            # border_color=["ff00ff", "000000", "ff00ff", "000000"]  # Borders are magenta
+            #border_color=["#ff00ff", "#000000", "#ff00ff", "#000000"]  # Borders are magenta
         ),
         background="#000000",
         wallpaper=logo,

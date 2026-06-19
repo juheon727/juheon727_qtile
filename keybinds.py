@@ -93,7 +93,8 @@ def make_base_keylist() -> List[Key]:
         Key([mod, "control"], "r", lazy.reload_config(), desc="Reload the config"),
         Key([mod, "control"], "q", lazy.shutdown(), desc="Shutdown Qtile"),
         Key([mod], "r", lazy.spawncmd(), desc="Spawn a command using a prompt widget"),
-        Key([mod], "i", lazy.spawn(cfg.defaults.get("browser", "")), desc="Spawn a web browser")
+        Key([mod], "i", lazy.spawn(cfg.defaults.get("browser", "")), desc="Spawn a web browser"),
+        Key([mod], "s", lazy.spawn("lximage-qt --screenshot"), desc="Take screenshot of the current screen")
     ]
 
     return keys
